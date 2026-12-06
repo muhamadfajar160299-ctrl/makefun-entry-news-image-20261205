@@ -543,10 +543,10 @@ LEADS = [
          why="Deadliest tunnel fire in years; smoke, not flames, killed most.",
          source="Xinhua · CCTV", badge="CONFIRMED"),
     dict(scene=scene_f16, tag="GULF · WAR",
-         headline="F-16 down in Hormuz; pilot saved",
-         deck="Jet crashes near the Strait; pilot ejects, rescued by a drone boat. Cause unclear.",
-         why="Second drone-boat rescue of the war; Tehran blames friendly fire.",
-         source="WSJ · CENTCOM", badge="CONFIRMED"),
+         headline="F-16 loss probed as friendly fire",
+         deck="US investigates downing; Iran claims a US jet fired the missile. Pilot safe.",
+         why="Second drone-boat rescue; too soon to confirm.",
+         source="CNN · CENTCOM", badge="REPORTED"),
     dict(scene=scene_kyiv, tag="UKRAINE · WAR",
          headline="Kyiv struck again: 2 dead, 12 hurt",
          deck="Missiles hit Friday night; six homes wrecked in Dniprovskyi. Moscow claims more.",
@@ -630,8 +630,8 @@ NUMBERS = [
 ]
 
 TIMELINE = ("00:00 $1.5tn pitch at Reagan Forum · 03:59 Tianwen-2 samples "
-            "rock · 05:28 Kyiv toll: 2 dead, 12 hurt · 09:11 F-16 loss "
-            "reported · 19:00 Hasan execution due")
+            "rock · 05:28 Kyiv toll: 2 dead, 12 hurt · 09:11 F-16 friendly-fire · "
+            "19:00 Hasan execution due")
 
 PINS = [
     (1, 119.6, 26.7, -4, 0), (2, 56.5, 26.5, 0, -6), (3, 30.5, 50.5, 0, 0),
@@ -668,7 +668,7 @@ def draw_masthead(d):
     d.text((x1 - text_w(d, right, F_BOLD(12)), 24), right,
            font=F_BOLD(12), fill=INK)
     d.text((x0, 42), "Saturday 5 December 2026", font=F_SERIF(44), fill=INK)
-    sub = ("Tunnel fire kills 26 in China · F-16 down near Hormuz · "
+    sub = ("Tunnel fire kills 26 in China · F-16 friendly-fire probe · "
            "Kyiv struck again")
     d.text((x0, 92), sub, font=F_REG(15), fill=(60, 62, 70))
     d.line([x0, 114, x1, 114], fill=LINE, width=2)
