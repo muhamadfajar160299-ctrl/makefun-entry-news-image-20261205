@@ -457,6 +457,32 @@ def scene_finland(d, x, y, w, h):
            fill=(178, 34, 34), width=3)
 
 
+def scene_asteroid(d, x, y, w, h):
+    d.rectangle([x, y, x + w, y + h], fill=(10, 14, 40))
+    # stars
+    for sx, sy in [(0.08, 0.18), (0.22, 0.70), (0.55, 0.12), (0.72, 0.28),
+                   (0.90, 0.15), (0.95, 0.75), (0.38, 0.85)]:
+        d.ellipse([x + w * sx - 1, y + h * sy - 1, x + w * sx + 1,
+                   y + h * sy + 1], fill=(255, 255, 255))
+    # irregular grey asteroid, left
+    ax, ay = x + w * 0.24, y + h * 0.52
+    d.polygon([(ax - 30, ay - 6), (ax - 18, ay - 20), (ax + 2, ay - 22),
+               (ax + 22, ay - 12), (ax + 30, ay + 4), (ax + 14, ay + 18),
+               (ax - 8, ay + 22), (ax - 26, ay + 12)],
+              fill=(150, 148, 140))
+    d.polygon([(ax - 12, ay - 8), (ax + 2, ay - 12), (ax + 10, ay - 2),
+               (ax - 2, ay + 8), (ax - 14, ay + 2)], fill=(120, 118, 110))
+    # probe with solar panels, upper right
+    px, py = x + w * 0.74, y + h * 0.30
+    d.rectangle([px - 26, py - 4, px - 8, py + 4], fill=(60, 110, 180))
+    d.rectangle([px + 8, py - 4, px + 26, py + 4], fill=(60, 110, 180))
+    d.rectangle([px - 8, py - 7, px + 8, py + 7], fill=(220, 220, 220))
+    d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=(201, 162, 39))
+    # sampler arm reaching down to the rock
+    d.line([px, py + 7, ax + 18, ay - 14], fill=(220, 220, 220), width=2)
+    d.ellipse([ax + 14, ay - 18, ax + 22, ay - 10], fill=(250, 210, 80))
+
+
 # --- Card drawing ---
 
 def draw_lead_card(d, x, y, w, h, scene, tag, headline, deck, why,
@@ -545,10 +571,10 @@ SMALLS = [
          headline="Hasan firing squad due at 1 p.m. CT",
          deck="Court clears the way; first military firing squad since WWII.",
          source="USA Today · AP", badge="OFFICIAL"),
-    dict(scene=scene_markets, tag="MARKETS",
-         headline="Nasdaq −2.37% as stocks slide",
-         deck="S&P −1.47%, Nikkei −2.70%; Brent $91.63, gold $3,783 up.",
-         source="Market close", badge="CONFIRMED"),
+    dict(scene=scene_asteroid, tag="CHINA · SCIENCE",
+         headline="Tianwen-2 samples asteroid Kamo'oalewa",
+         deck="Probe samples the 18-metre rock; samples back late 2027.",
+         source="CNSA · SpaceNews", badge="CONFIRMED"),
     dict(scene=scene_bitcoin, tag="CRYPTO",
          headline="Bitcoin falls below $43,000",
          deck="One-day drop tops 16% as the sell-off deepens.",
@@ -598,14 +624,14 @@ NUMBERS = [
     ("26", "DEAD IN FUJIAN TUNNEL FIRE"),
     ("30", "HOSTAGES AT REKO DIQ MINE"),
     ("$1.5tn", "TRUMP DEFENCE ASK"),
-    ("−2.37%", "NASDAQ ON THE DAY"),
+    ("14", "FIRING SQUAD SOLDIERS"),
     ("<$43k", "BITCOIN, DOWN 16%+"),
     ("6 mo", "BOLTON PRISON TERM"),
 ]
 
-TIMELINE = ("00:00 $1.5tn pitch at Reagan Forum · 05:28 Kyiv toll: 2 dead, "
-            "12 hurt · 09:11 F-16 loss reported · 19:00 Hasan execution due · "
-            "21:00 Nasdaq closes −2.37%")
+TIMELINE = ("00:00 $1.5tn pitch at Reagan Forum · 03:59 Tianwen-2 samples "
+            "rock · 05:28 Kyiv toll: 2 dead, 12 hurt · 09:11 F-16 loss "
+            "reported · 19:00 Hasan execution due")
 
 PINS = [
     (1, 119.6, 26.7, -4, 0), (2, 56.5, 26.5, 0, -6), (3, 30.5, 50.5, 0, 0),
